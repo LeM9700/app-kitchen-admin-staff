@@ -310,20 +310,28 @@ void main() {
   ) async {
     await tester.pumpWidget(const SizedBox());
 
-    await expectLater(
-      _pumpUntilVisible(
+    // Awaited directly rather than passed to expectLater: both are guarded
+    // test APIs, and the helper's pumps would still be running when
+    // expectLater starts ("Guarded function conflict").
+    Object? failure;
+    try {
+      await _pumpUntilVisible(
         tester,
         find.text('missing'),
         description: 'missing widget',
         timeout: const Duration(milliseconds: 250),
         step: const Duration(milliseconds: 100),
-      ),
-      throwsA(
-        isA<TestFailure>().having(
-          (failure) => failure.toString(),
-          'message',
-          allOf(contains('missing widget'), contains('250ms')),
-        ),
+      );
+    } on TestFailure catch (error) {
+      failure = error;
+    }
+
+    expect(
+      failure,
+      isA<TestFailure>().having(
+        (error) => error.toString(),
+        'message',
+        allOf(contains('missing widget'), contains('250ms')),
       ),
     );
   });

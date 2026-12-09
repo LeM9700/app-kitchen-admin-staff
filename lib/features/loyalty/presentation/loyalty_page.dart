@@ -566,61 +566,62 @@ class _LoyaltyPageState extends ConsumerState<LoyaltyPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-        title: const Text('Nouvelle recompense'),
-        content: SizedBox(
-          width: 420,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: name,
-                decoration: const InputDecoration(labelText: 'Nom'),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              DropdownButtonFormField<String>(
-                key: const ValueKey('reward-type'),
-                initialValue: rewardType,
-                decoration: const InputDecoration(labelText: 'Type'),
-                items: const [
-                  DropdownMenuItem(
-                    value: 'discount_euros',
-                    child: Text('Remise en euros'),
-                  ),
-                  DropdownMenuItem(
-                    value: 'free_delivery',
-                    child: Text('Livraison offerte'),
-                  ),
-                ],
-                onChanged: (value) =>
-                    setState(() => rewardType = value ?? rewardType),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              TextField(
-                controller: points,
-                decoration: const InputDecoration(labelText: 'Points'),
-                keyboardType: TextInputType.number,
-              ),
-              if (rewardType == 'discount_euros') ...[
+          title: const Text('Nouvelle recompense'),
+          content: SizedBox(
+            width: 420,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: name,
+                  decoration: const InputDecoration(labelText: 'Nom'),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                DropdownButtonFormField<String>(
+                  key: const ValueKey('reward-type'),
+                  initialValue: rewardType,
+                  decoration: const InputDecoration(labelText: 'Type'),
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'discount_euros',
+                      child: Text('Remise en euros'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'free_delivery',
+                      child: Text('Livraison offerte'),
+                    ),
+                  ],
+                  onChanged: (value) =>
+                      setState(() => rewardType = value ?? rewardType),
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 TextField(
-                  controller: amount,
-                  decoration: const InputDecoration(labelText: 'Reduction EUR'),
+                  controller: points,
+                  decoration: const InputDecoration(labelText: 'Points'),
                   keyboardType: TextInputType.number,
                 ),
+                if (rewardType == 'discount_euros') ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  TextField(
+                    controller: amount,
+                    decoration:
+                        const InputDecoration(labelText: 'Reduction EUR'),
+                    keyboardType: TextInputType.number,
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Creer'),
-          ),
-        ],
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Creer'),
+            ),
+          ],
         ),
       ),
     );

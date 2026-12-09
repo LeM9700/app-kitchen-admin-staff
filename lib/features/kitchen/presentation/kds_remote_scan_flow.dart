@@ -10,8 +10,7 @@ typedef KdsRemoteQrScanReader = Future<String?> Function(BuildContext context);
 
 Future<void> scanAndOpenKdsRemote(
   BuildContext context,
-  WidgetRef ref,
-  {
+  WidgetRef ref, {
   KdsRemoteQrScanReader scanReader = _openKdsRemoteQrScanner,
 }) async {
   final rawValue = await scanReader(context);

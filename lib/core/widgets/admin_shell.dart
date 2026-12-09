@@ -1219,7 +1219,14 @@ String _initialsFor(String value) {
 List<_ShellDestination> _staffMobileDestinations(
   List<_ShellDestination> destinations,
 ) {
-  const preferred = ['/home', '/orders', '/kitchen', '/counter', '/stock', '/hr'];
+  const preferred = [
+    '/home',
+    '/orders',
+    '/kitchen',
+    '/counter',
+    '/stock',
+    '/hr'
+  ];
   final selected = <_ShellDestination>[];
   for (final path in preferred) {
     for (final item in destinations) {

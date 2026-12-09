@@ -78,7 +78,9 @@ void main() {
       await repository.deleteMenu(12);
 
       expect(
-        requests.firstWhere((request) => request.method == 'GET').queryParameters,
+        requests
+            .firstWhere((request) => request.method == 'GET')
+            .queryParameters,
         {'page': 1, 'page_size': 100},
       );
       final create = requests.firstWhere(
@@ -138,7 +140,11 @@ void main() {
         (tester) async {
       await _pumpPage(
         tester,
-        menus: [_menu(isPublishable: false, validationErrors: const ['Ajoutez un dessert.'])],
+        menus: [
+          _menu(
+              isPublishable: false,
+              validationErrors: const ['Ajoutez un dessert.'])
+        ],
       );
 
       expect(find.text('Avant publication'), findsOneWidget);
@@ -313,7 +319,8 @@ Future<void> _pumpPage(
         adminMenusProvider.overrideWith((ref) async => menus),
         catalogProductsProvider.overrideWith((ref) async => products),
         currentPermissionSetProvider.overrideWithValue(permissions),
-        if (api != null) menuRepositoryProvider.overrideWithValue(MenuRepository(api)),
+        if (api != null)
+          menuRepositoryProvider.overrideWithValue(MenuRepository(api)),
       ],
       child: MaterialApp(
         theme: ThemeData(useMaterial3: true),

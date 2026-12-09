@@ -110,7 +110,8 @@ class _ProofDialogState extends State<_ProofDialog> {
   bool get _needsCode => widget.delivery.proofRequired;
   bool get _needsCash => widget.delivery.amountDue > 0;
 
-  double? get _cashValue => validCashReceived(_cash.text, widget.delivery.amountDue);
+  double? get _cashValue =>
+      validCashReceived(_cash.text, widget.delivery.amountDue);
 
   bool get _valid =>
       (!_needsCode || isValidDeliveryCode(_code.text)) &&
@@ -167,13 +168,15 @@ class _ProofDialogState extends State<_ProofDialog> {
               const SizedBox(height: 12),
             ],
             if (_needsCash) ...[
-              Text('Commande #${delivery.orderId} : a regler en especes a la remise.'),
+              Text(
+                  'Commande #${delivery.orderId} : a regler en especes a la remise.'),
               const SizedBox(height: 8),
               TextField(
                 key: const ValueKey('cash-received'),
                 controller: _cash,
                 autofocus: !_needsCode,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
                 decoration: const InputDecoration(
                   labelText: 'Especes recues',
                   suffixText: 'EUR',
@@ -328,7 +331,8 @@ class _FailureDialogState extends State<_FailureDialog> {
                   child: Text(
                     block,
                     key: const ValueKey('failure-block'),
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error),
                   ),
                 ),
             ],

@@ -52,8 +52,7 @@ final kitchenSelectedScreenProvider =
 final kitchenSelectedScreenProviderFor =
     StateProvider.family<KdsScreen?, KitchenScreenMode>((ref, arg) => null);
 
-final kitchenQueueProvider =
-    kitchenQueueProviderFor(KitchenScreenMode.kitchen);
+final kitchenQueueProvider = kitchenQueueProviderFor(KitchenScreenMode.kitchen);
 
 final kitchenQueueProviderFor = AsyncNotifierProvider.family<
     KitchenQueueController,

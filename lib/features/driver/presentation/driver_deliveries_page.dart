@@ -266,7 +266,9 @@ class _DriverDeliveriesPageState extends ConsumerState<DriverDeliveriesPage> {
                         callCount: _calls[delivery.id] ?? 0,
                         onCall: () => _call(delivery),
                         onRoute: () => _open(
-                            routeUriFor(delivery), 'Itineraire indisponible',),
+                          routeUriFor(delivery),
+                          'Itineraire indisponible',
+                        ),
                         onFailed: () => _fail(delivery),
                         onArrived: delivery.phase == 'en_route'
                             ? () => _run(
@@ -297,7 +299,9 @@ class _DriverDeliveriesPageState extends ConsumerState<DriverDeliveriesPage> {
                             : null,
                         onCall: () => _call(delivery),
                         onRoute: () => _open(
-                            routeUriFor(delivery), 'Itineraire indisponible',),
+                          routeUriFor(delivery),
+                          'Itineraire indisponible',
+                        ),
                         onRelease: selfAssign && delivery.phase != 'en_route'
                             ? () => _release(delivery)
                             : null,

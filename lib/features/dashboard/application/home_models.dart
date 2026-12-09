@@ -132,14 +132,17 @@ List<HomeAlert> buildHomeAlerts({
       alerts.add(
         HomeAlert(
           type: 'Securite alimentaire',
-          title: critical > 0 ? '$critical DLC critique(s)' : '$near DLC proche(s)',
+          title: critical > 0
+              ? '$critical DLC critique(s)'
+              : '$near DLC proche(s)',
           body: critical > 0
               ? 'Lots expires, a regulariser ou controles non conformes.'
               : 'Dates limites a surveiller avant le service.',
           route: '/stock',
           icon: Icons.health_and_safety_outlined,
-          severity:
-              critical > 0 ? HomeAlertSeverity.critical : HomeAlertSeverity.watch,
+          severity: critical > 0
+              ? HomeAlertSeverity.critical
+              : HomeAlertSeverity.watch,
           establishmentLabel: establishmentLabel,
         ),
       );

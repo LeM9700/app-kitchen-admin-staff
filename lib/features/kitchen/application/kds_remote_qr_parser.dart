@@ -70,7 +70,9 @@ String buildKdsRemotePairingQrData(String pairingPayload) {
     return Uri(path: '/kitchen/remote', queryParameters: query).toString();
   }
 
-  return base.replace(path: '/kitchen/remote', queryParameters: query).toString();
+  return base
+      .replace(path: '/kitchen/remote', queryParameters: query)
+      .toString();
 }
 
 KdsRemoteQrPayload? _parseJsonPayload(String value) {

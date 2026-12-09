@@ -20,9 +20,7 @@ class OperationalFullscreenButton extends ConsumerWidget {
         ref.read(operationalFullscreenProvider.notifier).state = !fullscreen;
       },
       icon: Icon(
-        fullscreen
-            ? Icons.fullscreen_exit_outlined
-            : Icons.fullscreen_outlined,
+        fullscreen ? Icons.fullscreen_exit_outlined : Icons.fullscreen_outlined,
       ),
     );
   }

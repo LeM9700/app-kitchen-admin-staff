@@ -89,7 +89,11 @@ class EstablishmentDispatchCard extends ConsumerWidget {
                   ? (value) {
                       if (value != null && value != settings.dispatchMode) {
                         _update(
-                            context, ref, settings, {'dispatch_mode': value},);
+                          context,
+                          ref,
+                          settings,
+                          {'dispatch_mode': value},
+                        );
                       }
                     }
                   : null,
@@ -150,7 +154,9 @@ class EstablishmentDispatchCard extends ConsumerWidget {
                     items: [
                       for (final value in waitOptions)
                         DropdownMenuItem(
-                            value: value, child: Text('$value min'),),
+                          value: value,
+                          child: Text('$value min'),
+                        ),
                       const DropdownMenuItem(
                         value: _inherit,
                         child: Text('Reglage general'),
@@ -176,7 +182,9 @@ class EstablishmentDispatchCard extends ConsumerWidget {
                     items: [
                       for (final value in callOptions)
                         DropdownMenuItem(
-                            value: value, child: Text('$value appel(s)'),),
+                          value: value,
+                          child: Text('$value appel(s)'),
+                        ),
                       const DropdownMenuItem(
                         value: _inherit,
                         child: Text('Reglage general'),

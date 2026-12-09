@@ -432,9 +432,8 @@ class ManualOrderResult {
     final link = json['payment_link'];
     return ManualOrderResult(
       order: OrderDetail.fromJson(readMap(json['order'])),
-      payment: payment == null
-          ? null
-          : PaymentListItem.fromJson(readMap(payment)),
+      payment:
+          payment == null ? null : PaymentListItem.fromJson(readMap(payment)),
       receipt: readMap(json['receipt']),
       paymentLink: link == null ? null : PaymentLink.fromJson(readMap(link)),
       paymentLinkError: json['payment_link_error']?.toString(),

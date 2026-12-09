@@ -77,9 +77,8 @@ class Establishment {
       name: json['name']?.toString() ?? '',
       timezone: json['timezone']?.toString() ?? 'Europe/Paris',
       isActive: readBool(json['is_active'], fallback: true),
-      latitude: json['latitude'] is num
-          ? (json['latitude'] as num).toDouble()
-          : null,
+      latitude:
+          json['latitude'] is num ? (json['latitude'] as num).toDouble() : null,
       longitude: json['longitude'] is num
           ? (json['longitude'] as num).toDouble()
           : null,

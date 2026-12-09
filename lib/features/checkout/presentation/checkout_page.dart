@@ -172,7 +172,8 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                           _validationMessage = null;
                           // « Livraison offerte » n'a de sens qu'en livraison : le serveur la
                           // refuserait pour un retrait ou une commande sur place.
-                          if (value != 'delivery' && _selectedRewardIsFreeDelivery) {
+                          if (value != 'delivery' &&
+                              _selectedRewardIsFreeDelivery) {
                             _selectedLoyaltyRewardId = null;
                           }
                           // Livraison : pas d'especes au comptoir, lien d'empreinte a la place.
@@ -392,7 +393,8 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         deliveryZoneId: _deliveryZoneId,
         deliveryLat: _deliveryPoint?.latitude,
         deliveryLng: _deliveryPoint?.longitude,
-        deliveryInstructions: _emptyToNull(_deliveryInstructionsController.text),
+        deliveryInstructions:
+            _emptyToNull(_deliveryInstructionsController.text),
         customerEmail: _emptyToNull(_customerEmailController.text),
         customerName: _emptyToNull(_customerNameController.text),
         customerPhone: _emptyToNull(_customerPhoneController.text),
@@ -1019,7 +1021,8 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         total: result.order.total,
         initialLink: result.paymentLink,
         initialError: result.paymentLinkError,
-        defaultMode: result.order.orderType == 'delivery' ? 'guarantee' : 'full',
+        defaultMode:
+            result.order.orderType == 'delivery' ? 'guarantee' : 'full',
       ),
     );
   }
@@ -3123,7 +3126,6 @@ String _paymentLabel(String value) {
     _ => value,
   };
 }
-
 
 class _PaymentLinkHint extends StatelessWidget {
   const _PaymentLinkHint({required this.isDelivery});

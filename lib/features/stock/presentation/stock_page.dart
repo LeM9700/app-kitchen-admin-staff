@@ -3047,25 +3047,29 @@ class _DlcOverviewPanel extends StatelessWidget {
                       _DlcCountChip(
                         label: 'Aujourd hui',
                         value: today,
-                        color: today == 0 ? AppColors.success : AppColors.danger,
+                        color:
+                            today == 0 ? AppColors.success : AppColors.danger,
                       ),
                       _DlcCountChip(
                         label: '24h',
                         value: next24h,
-                        color:
-                            next24h == 0 ? AppColors.success : AppColors.warning,
+                        color: next24h == 0
+                            ? AppColors.success
+                            : AppColors.warning,
                       ),
                       _DlcCountChip(
                         label: '48h',
                         value: next48h,
-                        color:
-                            next48h == 0 ? AppColors.success : AppColors.warning,
+                        color: next48h == 0
+                            ? AppColors.success
+                            : AppColors.warning,
                       ),
                       _DlcCountChip(
                         label: '72h',
                         value: next72h,
-                        color:
-                            next72h == 0 ? AppColors.success : AppColors.warning,
+                        color: next72h == 0
+                            ? AppColors.success
+                            : AppColors.warning,
                       ),
                       _DlcCountChip(
                         label: 'Sans controle',
@@ -3508,7 +3512,9 @@ class _BatchDlcChip extends StatelessWidget {
       ),
       visualDensity: VisualDensity.compact,
       side: BorderSide(
-        color: hasValue ? AppColors.infoAlt.withValues(alpha: .24) : AppColors.adminBorder,
+        color: hasValue
+            ? AppColors.infoAlt.withValues(alpha: .24)
+            : AppColors.adminBorder,
       ),
     );
   }
@@ -3672,7 +3678,9 @@ class _BatchesSheetState extends ConsumerState<_BatchesSheet> {
                             ),
                             StatusBadge(
                               label: dlcLevelLabel(batch.effectiveDlcLevel),
-                              tone: risk ? StatusTone.warning : StatusTone.neutral,
+                              tone: risk
+                                  ? StatusTone.warning
+                                  : StatusTone.neutral,
                               compact: true,
                               icon: Icons.flag_outlined,
                             ),
@@ -3824,13 +3832,15 @@ class _BatchesSheetState extends ConsumerState<_BatchesSheet> {
                 );
                 final secondary =
                     _parsePositiveInt(secondaryHoursController.text);
-                final tertiary = _parsePositiveInt(tertiaryHoursController.text);
+                final tertiary =
+                    _parsePositiveInt(tertiaryHoursController.text);
                 if (quantity == null || quantity <= 0) {
                   setDialogState(() => error = 'Saisir une quantite positive.');
                   return;
                 }
                 if (primaryDlc == null) {
-                  setDialogState(() => error = 'La DLC primaire est obligatoire.');
+                  setDialogState(
+                      () => error = 'La DLC primaire est obligatoire.');
                   return;
                 }
                 if (secondaryHoursController.text.trim().isNotEmpty &&

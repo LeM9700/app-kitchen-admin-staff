@@ -670,7 +670,8 @@ class StockDlcOverview {
       ),
       items: (json['items'] as List? ?? const [])
           .whereType<Map>()
-          .map((value) => StockDlcItem.fromJson(Map<String, dynamic>.from(value)))
+          .map((value) =>
+              StockDlcItem.fromJson(Map<String, dynamic>.from(value)))
           .toList(),
     );
   }

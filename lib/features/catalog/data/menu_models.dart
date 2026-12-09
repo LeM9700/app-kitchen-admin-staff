@@ -67,7 +67,8 @@ class MenuAdmin {
       imageUrl: json['image_url']?.toString(),
       displayOrder: readInt(json['display_order']),
       isActive: readBool(json['is_active']),
-      availableFrom: DateTime.tryParse(json['available_from']?.toString() ?? ''),
+      availableFrom:
+          DateTime.tryParse(json['available_from']?.toString() ?? ''),
       availableUntil:
           DateTime.tryParse(json['available_until']?.toString() ?? ''),
       groups: (json['groups'] as List? ?? const [])

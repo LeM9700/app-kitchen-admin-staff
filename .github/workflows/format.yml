@@ -1,0 +1,57 @@
+# One-click formatting with the exact toolchain of ci.yml.
+#
+# The formatter's output depends on the Dart version, so formatting locally
+# with another Flutter release can keep the CI "Check formatting" step red.
+# Run this workflow (Actions > Format > Run workflow): it formats the chosen
+# branch and pushes the result to `chore/dart-format`. Open the pull request
+# yourself: pushes made with GITHUB_TOKEN do not trigger CI, a pull request
+# opened by a person does.
+name: Format
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to format
+        default: main
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: "3.44.7" # keep in sync with ci.yml
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Format
+        run: dart format .
+
+      - name: Push to chore/dart-format
+        run: |
+          if git diff --quiet; then
+            echo "Already formatted, nothing to push."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b chore/dart-format
+          git commit -am "style: format with Flutter ${FLUTTER_VERSION}"
+          git push --force origin chore/dart-format
+          echo "### Formatted $(git diff --name-only HEAD~1 | wc -l) file(s)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Open a pull request from chore/dart-format to ${{ inputs.branch }} to run the CI." >> "$GITHUB_STEP_SUMMARY"

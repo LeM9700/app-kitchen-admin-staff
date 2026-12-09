@@ -1,0 +1,66 @@
+# Regenerate golden images with the exact toolchain of ci.yml, for review.
+#
+# Golden images depend on the Flutter version and on the platform's font
+# rendering, so goldens produced on a developer machine fail on the Linux CI.
+# Run this workflow (Actions > Update goldens > Run workflow) with the test
+# files to refresh. It pushes the new images to `chore/update-goldens`; open
+# the pull request yourself and review every image in "Files changed"
+# (GitHub shows old and new side by side) before merging: a golden exists to
+# catch visual changes nobody intended.
+name: Update goldens
+
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: Golden test files, space-separated
+        default: test/haccp_golden_test.dart
+        required: true
+      branch:
+        description: Branch to start from
+        default: main
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: "3.44.7" # keep in sync with ci.yml
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Regenerate goldens
+        run: flutter test --update-goldens ${{ inputs.tests }}
+
+      - name: Push to chore/update-goldens
+        run: |
+          git add test/goldens/
+          if git diff --cached --quiet; then
+            echo "Goldens already up to date, nothing to push."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b chore/update-goldens
+          git commit -m "test: regenerate goldens with Flutter ${FLUTTER_VERSION}"
+          git push --force origin chore/update-goldens
+          {
+            echo "### Regenerated golden images"
+            git diff --name-only HEAD~1 | sed 's/^/- /'
+            echo "Open a pull request from chore/update-goldens and review each image before merging."
+          } >> "$GITHUB_STEP_SUMMARY"

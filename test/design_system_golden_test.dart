@@ -159,10 +159,14 @@ void main() {
     final editMenuItem = find.widgetWithText(ListTile, 'Modifier');
     final productEditorDialog = find.byType(AlertDialog);
     await tester.tap(find.byKey(const ValueKey('catalog-product-actions-11')));
+    // A popup menu item exists from the first frame of the menu's opening
+    // animation, but stays clipped until the animation ends: tapping it
+    // earlier hits the modal barrier instead. Wait out the animation.
     await _pumpUntilVisible(
       tester,
       editMenuItem,
       description: 'the product edit menu item',
+      postVisiblePump: const Duration(milliseconds: 400),
     );
     expect(editMenuItem, findsOneWidget);
     await tester.ensureVisible(editMenuItem);

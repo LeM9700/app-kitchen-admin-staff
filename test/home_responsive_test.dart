@@ -5,6 +5,8 @@ import 'package:app_admin_staff/core/connectivity/connectivity_status.dart';
 import 'package:app_admin_staff/features/dashboard/data/dashboard_repository.dart';
 import 'package:app_admin_staff/features/dashboard/presentation/dashboard_page.dart';
 import 'package:app_admin_staff/features/establishments/data/establishment_repository.dart';
+import 'package:app_admin_staff/features/haccp/data/haccp_repository.dart';
+import 'package:app_admin_staff/features/haccp/data/haccp_strict_models.dart';
 import 'package:app_admin_staff/features/hr/data/hr_repository.dart';
 import 'package:app_admin_staff/features/orders/data/orders_repository.dart';
 import 'package:app_admin_staff/features/payments/data/payments_repository.dart';
@@ -90,6 +92,17 @@ List<Override> _overrides() {
       ],
     ),
     stockDlcOverviewProvider.overrideWith((ref) async => _dlcOverview),
+    // The dashboard's HACCP readiness card: without this override it calls the
+    // real API, stays in its loading state and its progress bar never settles.
+    haccpStrictStatusProvider.overrideWith(
+      (ref, establishmentId) async => HaccpStrictStatus(
+        establishmentId: establishmentId,
+        businessDate: '2026-12-09',
+        satisfied: true,
+        strictEnabled: true,
+        blockers: const [],
+      ),
+    ),
     paymentsSummaryProvider.overrideWith(
       (ref) async => const PaymentSummary(
         collectedAmountCents: 12000,

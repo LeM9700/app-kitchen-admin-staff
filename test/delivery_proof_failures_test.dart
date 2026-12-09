@@ -72,8 +72,13 @@ void main() {
       int calls = 1,
       String note = '',
     }) =>
-        failureBlockReason(delivery, reason,
-            callAttempts: calls, now: now, note: note,);
+        failureBlockReason(
+          delivery,
+          reason,
+          callAttempts: calls,
+          now: now,
+          note: note,
+        );
 
     test('absent ou injoignable : arrivee signalee d\'abord', () {
       final enRoute = _delivery(1, phase: 'en_route');
@@ -83,8 +88,10 @@ void main() {
 
     test('attente minimale depuis l\'arrivee, arrondie a la minute superieure',
         () {
-      final arrivedRecently = _delivery(1,
-          arrivedAt: now.subtract(const Duration(minutes: 2, seconds: 10)),);
+      final arrivedRecently = _delivery(
+        1,
+        arrivedAt: now.subtract(const Duration(minutes: 2, seconds: 10)),
+      );
       expect(block(arrivedRecently, 'customer_absent'), contains('3 min'));
       final waitedEnough =
           _delivery(1, arrivedAt: now.subtract(const Duration(minutes: 5)));
@@ -128,8 +135,12 @@ void main() {
   });
 
   group('traitement d\'un echec', () {
-    String? check(DeliveryFailure f, String? action,
-            {String amount = '', String note = '',}) =>
+    String? check(
+      DeliveryFailure f,
+      String? action, {
+      String amount = '',
+      String note = '',
+    }) =>
         validateResolution(f, action: action, amountText: amount, note: note);
 
     test('aucune action choisie', () {
@@ -142,16 +153,26 @@ void main() {
 
     test('retenir : faute du client, montant dans le total, motif obligatoire',
         () {
-      expect(check(_failure(1), 'retain', amount: '5', note: 'Client absent'),
-          isNull,);
-      expect(check(_failure(1), 'retain', note: 'Client absent'),
-          contains('Montant'),);
-      expect(check(_failure(1), 'retain', amount: '26', note: 'x'),
-          contains('depasse'),);
+      expect(
+        check(_failure(1), 'retain', amount: '5', note: 'Client absent'),
+        isNull,
+      );
+      expect(
+        check(_failure(1), 'retain', note: 'Client absent'),
+        contains('Montant'),
+      );
+      expect(
+        check(_failure(1), 'retain', amount: '26', note: 'x'),
+        contains('depasse'),
+      );
       expect(check(_failure(1), 'retain', amount: '5'), contains('motif'));
       expect(
-        check(_failure(1, fault: 'restaurant'), 'retain',
-            amount: '5', note: 'Frais',),
+        check(
+          _failure(1, fault: 'restaurant'),
+          'retain',
+          amount: '5',
+          note: 'Frais',
+        ),
         contains('restaurant'),
       );
     });
@@ -159,8 +180,10 @@ void main() {
     test('relivrer : seulement une commande encore reglee', () {
       expect(check(_failure(1, payment: 'paid'), 'redeliver'), isNull);
       expect(check(_failure(1, payment: 'guaranteed'), 'redeliver'), isNull);
-      expect(check(_failure(1, payment: 'guarantee_released'), 'redeliver'),
-          isNotNull,);
+      expect(
+        check(_failure(1, payment: 'guarantee_released'), 'redeliver'),
+        isNotNull,
+      );
     });
   });
 
@@ -226,8 +249,11 @@ void main() {
       deliveries = [];
       when(() => repo.driverDeliveries()).thenAnswer((_) async => deliveries);
       when(
-        () => repo.delivered(any(),
-            cashReceived: any(named: 'cashReceived'), code: any(named: 'code'),),
+        () => repo.delivered(
+          any(),
+          cashReceived: any(named: 'cashReceived'),
+          code: any(named: 'code'),
+        ),
       ).thenAnswer((_) async {});
       when(
         () => repo.failed(
@@ -260,14 +286,17 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('delivered-1')));
       await tester.pumpAndSettle();
       FilledButton confirm() => tester.widget<FilledButton>(
-          find.byKey(const ValueKey('confirm-delivered')),);
+            find.byKey(const ValueKey('confirm-delivered')),
+          );
       expect(confirm().onPressed, isNull);
 
       await tester.enterText(find.byKey(const ValueKey('delivery-code')), '12');
       await tester.pump();
       expect(confirm().onPressed, isNull);
       await tester.enterText(
-          find.byKey(const ValueKey('delivery-code')), '1234',);
+        find.byKey(const ValueKey('delivery-code')),
+        '1234',
+      );
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('confirm-delivered')));
       await tester.pumpAndSettle();
@@ -284,7 +313,9 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('delivered-1')));
       await tester.pumpAndSettle();
       await tester.enterText(
-          find.byKey(const ValueKey('delivery-code')), '4821',);
+        find.byKey(const ValueKey('delivery-code')),
+        '4821',
+      );
       await tester.enterText(find.byKey(const ValueKey('cash-received')), '30');
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('confirm-delivered')));
@@ -317,25 +348,37 @@ void main() {
       expect(find.textContaining('Trop de codes incorrects'), findsOneWidget);
       expect(find.byKey(const ValueKey('delivery-code')), findsNothing);
       verifyNever(
-        () => repo.delivered(any(),
-            cashReceived: any(named: 'cashReceived'), code: any(named: 'code'),),
+        () => repo.delivered(
+          any(),
+          cashReceived: any(named: 'cashReceived'),
+          code: any(named: 'code'),
+        ),
       );
     });
 
     testWidgets('un code refuse par l\'API est affiche au livreur',
         (tester) async {
       when(
-        () => repo.delivered(any(),
-            cashReceived: any(named: 'cashReceived'), code: any(named: 'code'),),
-      ).thenThrow(const ApiError(
-          message: 'Code incorrect. 4 essai(s) restant(s).', statusCode: 422,),);
+        () => repo.delivered(
+          any(),
+          cashReceived: any(named: 'cashReceived'),
+          code: any(named: 'code'),
+        ),
+      ).thenThrow(
+        const ApiError(
+          message: 'Code incorrect. 4 essai(s) restant(s).',
+          statusCode: 422,
+        ),
+      );
       deliveries = [_delivery(1, proof: true)];
       await pump(tester);
 
       await tester.tap(find.byKey(const ValueKey('delivered-1')));
       await tester.pumpAndSettle();
       await tester.enterText(
-          find.byKey(const ValueKey('delivery-code')), '0000',);
+        find.byKey(const ValueKey('delivery-code')),
+        '0000',
+      );
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('confirm-delivered')));
       await tester.pumpAndSettle();
@@ -365,8 +408,10 @@ void main() {
         'echec « client absent » bloque tant que l\'attente et les appels manquent',
         (tester) async {
       deliveries = [
-        _delivery(1,
-            arrivedAt: DateTime.now().subtract(const Duration(minutes: 1)),),
+        _delivery(
+          1,
+          arrivedAt: DateTime.now().subtract(const Duration(minutes: 1)),
+        ),
       ];
       await pump(tester);
 
@@ -400,14 +445,20 @@ void main() {
         isNull,
       );
       await tester.enterText(
-          find.byKey(const ValueKey('failure-note')), 'Portail ferme',);
+        find.byKey(const ValueKey('failure-note')),
+        'Portail ferme',
+      );
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('confirm-failure')));
       await tester.pumpAndSettle();
 
       verify(
-        () => repo.failed(1,
-            reason: 'other', note: 'Portail ferme', callAttempts: 0,),
+        () => repo.failed(
+          1,
+          reason: 'other',
+          note: 'Portail ferme',
+          callAttempts: 0,
+        ),
       ).called(1);
     });
 
@@ -521,7 +572,8 @@ void main() {
       expect(
         tester
             .widget<FilledButton>(
-                find.byKey(const ValueKey('resolve-failure-1')),)
+              find.byKey(const ValueKey('resolve-failure-1')),
+            )
             .onPressed,
         isNull,
       );
@@ -538,8 +590,12 @@ void main() {
       await tester.pumpAndSettle();
 
       verify(
-        () => repo.resolveFailure(1,
-            action: 'refund', amountCents: null, note: '',),
+        () => repo.resolveFailure(
+          1,
+          action: 'refund',
+          amountCents: null,
+          note: '',
+        ),
       ).called(1);
     });
 
@@ -558,9 +614,13 @@ void main() {
         isNull,
       );
       await tester.enterText(
-          find.byKey(const ValueKey('retain-amount')), '5,50',);
+        find.byKey(const ValueKey('retain-amount')),
+        '5,50',
+      );
       await tester.enterText(
-          find.byKey(const ValueKey('resolve-note')), 'Client absent 3 appels',);
+        find.byKey(const ValueKey('resolve-note')),
+        'Client absent 3 appels',
+      );
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('confirm-resolve')));
       await tester.pumpAndSettle();
@@ -610,8 +670,12 @@ void main() {
           amountCents: any(named: 'amountCents'),
           note: any(named: 'note'),
         ),
-      ).thenThrow(const ApiError(
-          message: 'Cet echec a deja ete traite.', statusCode: 409,),);
+      ).thenThrow(
+        const ApiError(
+          message: 'Cet echec a deja ete traite.',
+          statusCode: 409,
+        ),
+      );
       await pump(tester);
 
       await tester.tap(find.byKey(const ValueKey('resolve-failure-1')));
@@ -637,8 +701,10 @@ void main() {
             .onPressed,
         isNull,
       );
-      await tester.enterText(find.byKey(const ValueKey('no-code-reason')),
-          'Code perdu, client identifie',);
+      await tester.enterText(
+        find.byKey(const ValueKey('no-code-reason')),
+        'Code perdu, client identifie',
+      );
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('confirm-no-code')));
       await tester.pumpAndSettle();
@@ -678,7 +744,8 @@ void main() {
       expect(
         tester
             .widget<SwitchListTile>(
-                find.byKey(const ValueKey('proof-required-switch')),)
+              find.byKey(const ValueKey('proof-required-switch')),
+            )
             .onChanged,
         isNull,
       );

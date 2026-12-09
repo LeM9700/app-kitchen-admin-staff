@@ -199,7 +199,8 @@ void main() {
       orders: [_summary()],
     );
 
-    expect(find.byKey(const Key('service-remote-pairing-action')), findsNothing);
+    expect(
+        find.byKey(const Key('service-remote-pairing-action')), findsNothing);
   });
 
   testWidgets('service genere un QR remote pour un ecran service', (

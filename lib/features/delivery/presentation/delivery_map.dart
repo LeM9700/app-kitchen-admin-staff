@@ -67,7 +67,8 @@ List<Polygon> zonePolygons(List<DeliveryZone> zones, {int? highlightId}) {
         Polygon(
           points: zone.ring,
           color: zoneColor(zone).withValues(
-            alpha: highlightId == zone.id ? 0.35 : (zone.isActive ? 0.18 : 0.08),
+            alpha:
+                highlightId == zone.id ? 0.35 : (zone.isActive ? 0.18 : 0.08),
           ),
           borderColor: zoneColor(zone),
           borderStrokeWidth: highlightId == zone.id ? 3 : 1.5,

@@ -22,8 +22,9 @@ String locationNoticeText(int retentionHours) {
       'puis supprimees. Vous pouvez retirer votre accord a tout moment : le partage s\'arrete.';
 }
 
-String _message(Object error) =>
-    error is ApiError ? error.message : 'Action impossible pour le moment. Reessayez.';
+String _message(Object error) => error is ApiError
+    ? error.message
+    : 'Action impossible pour le moment. Reessayez.';
 
 /// Accord du livreur et etat du partage de position, en haut de l'ecran des livraisons.
 class LocationSharingPanel extends ConsumerWidget {
@@ -31,10 +32,13 @@ class LocationSharingPanel extends ConsumerWidget {
 
   Future<void> _grant(BuildContext context, WidgetRef ref, DriverMe me) async {
     try {
-      await ref.read(dispatchRepositoryProvider).grantLocationConsent(me.locationNoticeVersion);
+      await ref
+          .read(dispatchRepositoryProvider)
+          .grantLocationConsent(me.locationNoticeVersion);
     } catch (error) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_message(error))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_message(error))));
       }
     } finally {
       ref.invalidate(driverMeProvider);
@@ -68,7 +72,8 @@ class LocationSharingPanel extends ConsumerWidget {
       await ref.read(driverLocationSharerProvider.notifier).setActive(false);
     } catch (error) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_message(error))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_message(error))));
       }
     } finally {
       ref.invalidate(driverMeProvider);
@@ -132,7 +137,8 @@ class LocationSharingPanel extends ConsumerWidget {
         ),
       SharingStatus.permissionDenied => (
           Icons.location_disabled_outlined,
-          sharing.lastError ?? 'Localisation indisponible : la position n\'est pas partagee.',
+          sharing.lastError ??
+              'Localisation indisponible : la position n\'est pas partagee.',
           AppColors.dangerAlt,
         ),
       SharingStatus.consentRequired => (
@@ -167,7 +173,9 @@ class LocationSharingPanel extends ConsumerWidget {
                 ),
               ],
             ),
-            if (sharing.isSharing && sharing.pending > 0 && sharing.lastError != null)
+            if (sharing.isSharing &&
+                sharing.pending > 0 &&
+                sharing.lastError != null)
               Padding(
                 padding: const EdgeInsets.only(left: 36),
                 child: Text(

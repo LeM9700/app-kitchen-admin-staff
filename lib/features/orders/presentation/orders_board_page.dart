@@ -52,7 +52,8 @@ class OrdersBoardPage extends ConsumerWidget {
     final user = ref.watch(sessionControllerProvider).valueOrNull?.user;
     final permissions = ref.watch(currentPermissionSetProvider);
     final isAdmin = user?.role == 'admin' || user?.role == 'super-admin';
-    final canGenerateRemoteQr = permissions.can(AppPermission.ordersPreparation);
+    final canGenerateRemoteQr =
+        permissions.can(AppPermission.ordersPreparation);
     final filter = ref.watch(_serviceFilterProvider);
     final query = ref.watch(_serviceSearchProvider);
     final remotePairingBusy = ref.watch(_serviceRemotePairingBusyProvider);
@@ -404,8 +405,7 @@ class _ServiceHeader extends StatelessWidget {
             IconButton.filledTonal(
               key: const Key('service-remote-pairing-action'),
               tooltip: 'QR remote',
-              onPressed:
-                  remotePairingBusy ? null : onRemotePairingRequested,
+              onPressed: remotePairingBusy ? null : onRemotePairingRequested,
               icon: remotePairingBusy
                   ? const SizedBox(
                       width: 18,

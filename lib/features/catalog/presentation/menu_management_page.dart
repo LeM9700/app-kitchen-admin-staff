@@ -15,8 +15,7 @@ class MenuManagementPage extends ConsumerStatefulWidget {
   const MenuManagementPage({super.key});
 
   @override
-  ConsumerState<MenuManagementPage> createState() =>
-      _MenuManagementPageState();
+  ConsumerState<MenuManagementPage> createState() => _MenuManagementPageState();
 }
 
 class _MenuManagementPageState extends ConsumerState<MenuManagementPage> {
@@ -228,7 +227,9 @@ class _MenuManagementPageState extends ConsumerState<MenuManagementPage> {
       imageUrl: menu.imageUrl,
       displayOrder: menu.displayOrder,
       isActive: publish,
-      changeReason: publish ? 'Publication depuis admin staff' : 'Depublication depuis admin staff',
+      changeReason: publish
+          ? 'Publication depuis admin staff'
+          : 'Depublication depuis admin staff',
     );
     await _runMutation(
       () => ref.read(menuRepositoryProvider).updateMenu(menu.id, draft),
@@ -239,7 +240,8 @@ class _MenuManagementPageState extends ConsumerState<MenuManagementPage> {
   Future<void> _deleteMenu(MenuAdmin menu) async {
     if (!await _confirm(
       title: 'Supprimer ${menu.name} ?',
-      message: 'Le menu sera retire du catalogue. Les commandes passees gardent leur historique.',
+      message:
+          'Le menu sera retire du catalogue. Les commandes passees gardent leur historique.',
       actionLabel: 'Supprimer',
     )) {
       return;
@@ -278,7 +280,9 @@ class _MenuManagementPageState extends ConsumerState<MenuManagementPage> {
     );
     if (draft == null) return;
     await _runMutation(
-      () => ref.read(menuRepositoryProvider).updateGroup(menu.id, group.id, draft),
+      () => ref
+          .read(menuRepositoryProvider)
+          .updateGroup(menu.id, group.id, draft),
       success: 'Groupe enregistre.',
       wasActive: menu.isActive,
     );
@@ -350,7 +354,9 @@ class _MenuManagementPageState extends ConsumerState<MenuManagementPage> {
       ref.invalidate(adminMenusProvider);
       await ref.read(adminMenusProvider.future);
       final autoUnpublished = wasActive && !updated.isActive;
-      _snack(autoUnpublished ? '$success Le menu a ete depublie pour verification.' : success);
+      _snack(autoUnpublished
+          ? '$success Le menu a ete depublie pour verification.'
+          : success);
     } catch (error) {
       _snack(error.toString(), error: true);
     } finally {
@@ -747,7 +753,9 @@ class _GroupCard extends StatelessWidget {
                   .map(
                     (item) => InputChip(
                       avatar: Icon(
-                        item.isPosManaged ? Icons.sync : Icons.inventory_2_outlined,
+                        item.isPosManaged
+                            ? Icons.sync
+                            : Icons.inventory_2_outlined,
                         size: 18,
                       ),
                       label: Text(
@@ -851,8 +859,11 @@ class _MenuPreview extends StatelessWidget {
                         Text(
                           group.items.isEmpty
                               ? 'Aucun choix disponible'
-                              : group.items.map((item) => item.productName).join(', '),
-                          style: const TextStyle(color: AppColors.textSecondary),
+                              : group.items
+                                  .map((item) => item.productName)
+                                  .join(', '),
+                          style:
+                              const TextStyle(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -995,14 +1006,18 @@ class _MenuDetailsDialogState extends State<_MenuDetailsDialog> {
                     Expanded(
                       child: TextFormField(
                         controller: _price,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
                         decoration: const InputDecoration(
                           labelText: 'Prix fixe',
                           prefixIcon: Icon(Icons.euro),
                         ),
                         validator: (value) {
-                          final price = double.tryParse((value ?? '').replaceAll(',', '.'));
-                          return price == null || price < 0 ? 'Prix invalide.' : null;
+                          final price = double.tryParse(
+                              (value ?? '').replaceAll(',', '.'));
+                          return price == null || price < 0
+                              ? 'Prix invalide.'
+                              : null;
                         },
                       ),
                     ),
@@ -1015,7 +1030,9 @@ class _MenuDetailsDialogState extends State<_MenuDetailsDialog> {
                         decoration: const InputDecoration(labelText: 'Ordre'),
                         validator: (value) {
                           final order = int.tryParse(value ?? '');
-                          return order == null || order < 0 ? 'Ordre invalide.' : null;
+                          return order == null || order < 0
+                              ? 'Ordre invalide.'
+                              : null;
                         },
                       ),
                     ),
@@ -1096,7 +1113,8 @@ class _GroupDialogState extends State<_GroupDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.group == null ? 'Ajouter un groupe' : 'Modifier le groupe'),
+      title: Text(
+          widget.group == null ? 'Ajouter un groupe' : 'Modifier le groupe'),
       content: SizedBox(
         width: 440,
         child: Form(
@@ -1235,7 +1253,8 @@ class _ProductPickerDialogState extends State<_ProductPickerDialog> {
     final products = widget.products
         .where((product) => !widget.excludedProductIds.contains(product.id))
         .where(
-          (product) => product.name.toLowerCase().contains(_query.toLowerCase()),
+          (product) =>
+              product.name.toLowerCase().contains(_query.toLowerCase()),
         )
         .toList();
     return AlertDialog(
@@ -1259,7 +1278,8 @@ class _ProductPickerDialogState extends State<_ProductPickerDialog> {
                   ? const _InlineEmpty(
                       icon: Icons.search_off,
                       title: 'Aucun produit',
-                      message: 'Modifiez la recherche ou choisissez un autre groupe.',
+                      message:
+                          'Modifiez la recherche ou choisissez un autre groupe.',
                     )
                   : ListView.separated(
                       itemCount: products.length,
@@ -1269,15 +1289,20 @@ class _ProductPickerDialogState extends State<_ProductPickerDialog> {
                         final available = product.available ?? product.isActive;
                         return ListTile(
                           leading: Icon(
-                            available ? Icons.check_circle_outline : Icons.block,
-                            color: available ? AppColors.success : AppColors.danger,
+                            available
+                                ? Icons.check_circle_outline
+                                : Icons.block,
+                            color: available
+                                ? AppColors.success
+                                : AppColors.danger,
                           ),
                           title: Text(product.name),
                           subtitle: Text(
                             [
                               product.categoryName ?? 'Sans categorie',
                               formatMoney(product.basePrice),
-                              if (!product.regulatoryComplete) 'Conformite a completer',
+                              if (!product.regulatoryComplete)
+                                'Conformite a completer',
                               if (!available)
                                 product.availabilityReason ?? 'Indisponible',
                             ].join(' · '),

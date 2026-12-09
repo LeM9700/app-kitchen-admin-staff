@@ -130,14 +130,22 @@ void main() {
             estimatedDeliveryAt: now.add(Duration(minutes: minutes)),
           );
 
-      expect(deliveryEstimateLabel(at(12), now: now),
-          'Prevue 19:42 (dans 12 min)',);
-      expect(deliveryEstimateLabel(at(95), now: now),
-          'Prevue 21:05 (dans 1 h 35)',);
-      expect(deliveryEstimateLabel(at(-8), now: now),
-          'En retard de 8 min (prevue 19:22)',);
       expect(
-          deliveryEstimateLabel(at(0), now: now), 'Prevue 19:30 (imminente)',);
+        deliveryEstimateLabel(at(12), now: now),
+        'Prevue 19:42 (dans 12 min)',
+      );
+      expect(
+        deliveryEstimateLabel(at(95), now: now),
+        'Prevue 21:05 (dans 1 h 35)',
+      );
+      expect(
+        deliveryEstimateLabel(at(-8), now: now),
+        'En retard de 8 min (prevue 19:22)',
+      );
+      expect(
+        deliveryEstimateLabel(at(0), now: now),
+        'Prevue 19:30 (imminente)',
+      );
       expect(
         deliveryEstimateLabel(_summary(orderType: 'delivery'), now: now),
         isNull,

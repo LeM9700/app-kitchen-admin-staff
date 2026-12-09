@@ -233,8 +233,10 @@ class DeliverySettings {
       internalEnabled: readBool(json['internal_enabled'], fallback: true),
       driverDispatchEnabled: readBool(json['driver_dispatch_enabled']),
       deliveryProofRequired: readBool(json['delivery_proof_required']),
-      failureMinWaitMinutes: readInt(json['failure_min_wait_minutes'], fallback: 5),
-      failureMinCallAttempts: readInt(json['failure_min_call_attempts'], fallback: 1),
+      failureMinWaitMinutes:
+          readInt(json['failure_min_wait_minutes'], fallback: 5),
+      failureMinCallAttempts:
+          readInt(json['failure_min_call_attempts'], fallback: 1),
       version: readInt(json['version']),
     );
   }
@@ -323,11 +325,11 @@ class DeliveryZoneRule {
       label: json['label']?.toString() ?? '',
       kind: json['kind']?.toString() ?? kindFree,
       fee: json['fee'] == null ? null : readDouble(json['fee']),
-      minSubtotal:
-          json['min_subtotal'] == null ? null : readDouble(json['min_subtotal']),
-      daysOfWeek: (json['days_of_week'] as List? ?? const [])
-          .map(readInt)
-          .toList(),
+      minSubtotal: json['min_subtotal'] == null
+          ? null
+          : readDouble(json['min_subtotal']),
+      daysOfWeek:
+          (json['days_of_week'] as List? ?? const []).map(readInt).toList(),
       startTime: _hhmm(json['start_time']),
       endTime: _hhmm(json['end_time']),
       startsOn: json['starts_on']?.toString(),
@@ -501,8 +503,12 @@ List<LatLng> _ringFromPolygon(Object? polygon) {
   if (rings is! List || rings.isEmpty || rings.first is! List) return const [];
   final ring = <LatLng>[];
   for (final point in rings.first as List) {
-    if (point is List && point.length >= 2 && point[0] is num && point[1] is num) {
-      ring.add(LatLng((point[1] as num).toDouble(), (point[0] as num).toDouble()));
+    if (point is List &&
+        point.length >= 2 &&
+        point[0] is num &&
+        point[1] is num) {
+      ring.add(
+          LatLng((point[1] as num).toDouble(), (point[0] as num).toDouble()));
     }
   }
   // Retire le point de fermeture : l'affichage et l'edition travaillent sur les sommets.
@@ -655,9 +661,8 @@ class DeliveryCheckResult {
           ? null
           : readDouble(json['remaining_for_free']),
       minOrderAmount: readDouble(json['min_order_amount']),
-      minOrderMet: json['min_order_met'] is bool
-          ? json['min_order_met'] as bool
-          : null,
+      minOrderMet:
+          json['min_order_met'] is bool ? json['min_order_met'] as bool : null,
     );
   }
 }
@@ -680,6 +685,7 @@ class AddressSuggestion {
       return null;
     }
     if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-    return AddressSuggestion(label: label, point: LatLng(lat.toDouble(), lng.toDouble()));
+    return AddressSuggestion(
+        label: label, point: LatLng(lat.toDouble(), lng.toDouble()));
   }
 }

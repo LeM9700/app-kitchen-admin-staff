@@ -94,7 +94,8 @@ class DriverRecapPage extends ConsumerWidget {
                           children: [
                             Text(
                               'Commande #${item.orderId}',
-                              style: const TextStyle(fontWeight: FontWeight.w800),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w800),
                             ),
                             if (item.deliveryAddress != null)
                               Text(

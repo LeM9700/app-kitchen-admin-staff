@@ -1490,7 +1490,8 @@ class _PaymentDetailSheet extends StatelessWidget {
               children: [
                 _DetailLine(
                   label: 'Moyen',
-                  value: _providerLabel(detail.payment.provider, purpose: detail.payment.purpose),
+                  value: _providerLabel(detail.payment.provider,
+                      purpose: detail.payment.purpose),
                 ),
                 _DetailLine(
                   label: 'Statut',

@@ -154,9 +154,8 @@ class _KitchenBoard extends ConsumerWidget {
             selectedScreen,
             screenMode,
           ),
-          onRemoteScanRequested: policy.compact
-              ? () => scanAndOpenKdsRemote(context, ref)
-              : null,
+          onRemoteScanRequested:
+              policy.compact ? () => scanAndOpenKdsRemote(context, ref) : null,
           remotePairingBusy: remotePairingBusy,
         ),
         KitchenOfflineBanner(connection: connection),
@@ -299,9 +298,7 @@ Future<KdsScreen?> _resolveKitchenRemoteScreen(
   final candidates = screens
       .where(
         (screen) =>
-            screen.isActive &&
-            screen.remoteEnabled &&
-            screen.mode == rawMode,
+            screen.isActive && screen.remoteEnabled && screen.mode == rawMode,
       )
       .toList();
   if (candidates.isEmpty) {
@@ -360,7 +357,8 @@ void _selectKitchenRemoteScreen(
   KdsScreen screen,
   KitchenScreenMode screenMode,
 ) {
-  ref.read(kitchenSelectedScreenProviderFor(screenMode).notifier).state = screen;
+  ref.read(kitchenSelectedScreenProviderFor(screenMode).notifier).state =
+      screen;
   ref.read(kitchenQueueProviderFor(screenMode).notifier).setProfile(
         profileFromKdsScreen(screen),
       );

@@ -73,7 +73,8 @@ class _DispatchPageState extends ConsumerState<DispatchPage> {
 
   void _snack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _run(Future<void> Function() action, {String? success}) async {
@@ -121,7 +122,9 @@ class _DispatchPageState extends ConsumerState<DispatchPage> {
     final reason = await showDeliverWithoutCodeDialog(context, orderId);
     if (reason == null || !mounted) return;
     await _run(
-      () => ref.read(dispatchRepositoryProvider).deliverWithoutCode(orderId, reason),
+      () => ref
+          .read(dispatchRepositoryProvider)
+          .deliverWithoutCode(orderId, reason),
       success: 'Commande #$orderId livree (sans code, motif enregistre)',
     );
   }
@@ -138,8 +141,7 @@ class _DispatchPageState extends ConsumerState<DispatchPage> {
   }
 
   Future<void> _addDriver() async {
-    final establishment =
-        await ref.read(currentEstablishmentProvider.future);
+    final establishment = await ref.read(currentEstablishmentProvider.future);
     if (establishment == null) {
       _snack('Aucun etablissement actif.');
       return;
@@ -264,7 +266,8 @@ class _DispatchPageState extends ConsumerState<DispatchPage> {
                       ),
                     ),
                   const SizedBox(height: AppSpacing.md),
-                  _SectionHeader(title: 'A attribuer (${data.unassigned.length})'),
+                  _SectionHeader(
+                      title: 'A attribuer (${data.unassigned.length})'),
                   if (data.unassigned.isEmpty)
                     const _EmptyHint('Aucune livraison en attente de livreur.'),
                   for (final order in data.unassigned)
@@ -297,7 +300,8 @@ class _DispatchPageState extends ConsumerState<DispatchPage> {
                         () => ref
                             .read(dispatchRepositoryProvider)
                             .unassign(delivery.order.orderId),
-                        success: 'Livreur retire de la commande #${delivery.order.orderId}',
+                        success:
+                            'Livreur retire de la commande #${delivery.order.orderId}',
                       ),
                       onDeliverWithoutCode: isAdmin && !delivery.canReassign
                           ? () => _deliverWithoutCode(delivery.order.orderId)
@@ -344,7 +348,8 @@ Future<DriverSummary?> showDriverPicker(
     showDragHandle: true,
     builder: (context) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+        padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -703,7 +708,9 @@ class _NewDriverDialogState extends ConsumerState<_NewDriverDialog> {
   }
 
   bool get _valid =>
-      _name.text.trim().isNotEmpty && _email.text.contains('@') && _email.text.contains('.');
+      _name.text.trim().isNotEmpty &&
+      _email.text.contains('@') &&
+      _email.text.contains('.');
 
   Future<void> _submit() async {
     if (!_valid || _submitting) return;
@@ -751,26 +758,30 @@ class _NewDriverDialogState extends ConsumerState<_NewDriverDialog> {
                 controller: _email,
                 enabled: !_submitting,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'Email (identifiant)'),
+                decoration:
+                    const InputDecoration(labelText: 'Email (identifiant)'),
                 onChanged: (_) => setState(() {}),
               ),
               TextField(
                 controller: _phone,
                 enabled: !_submitting,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(labelText: 'Telephone (optionnel)'),
+                decoration:
+                    const InputDecoration(labelText: 'Telephone (optionnel)'),
               ),
               TextField(
                 controller: _vehicle,
                 enabled: !_submitting,
-                decoration: const InputDecoration(labelText: 'Vehicule (optionnel)'),
+                decoration:
+                    const InputDecoration(labelText: 'Vehicule (optionnel)'),
               ),
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     _error!,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error),
                   ),
                 ),
             ],

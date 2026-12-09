@@ -24,7 +24,8 @@ import 'package:latlong2/latlong.dart';
 final selectedZoneIdProvider = StateProvider.autoDispose<int?>((ref) => null);
 
 /// Point teste via « Tester une adresse » : affiche un repere sur la carte.
-final coverageTestPointProvider = StateProvider.autoDispose<LatLng?>((ref) => null);
+final coverageTestPointProvider =
+    StateProvider.autoDispose<LatLng?>((ref) => null);
 
 class DeliveryPage extends ConsumerWidget {
   const DeliveryPage({super.key});
@@ -439,7 +440,8 @@ class _ZonesMapPanelState extends ConsumerState<_ZonesMapPanel> {
         if (zone.id == id) _focus(boundsCenter(zone.ring));
       }
     });
-    ref.listen<LatLng?>(coverageTestPointProvider, (_, point) => _focus(point, zoom: 14));
+    ref.listen<LatLng?>(
+        coverageTestPointProvider, (_, point) => _focus(point, zoom: 14));
 
     final center = deliveryMapCenter(
       establishment: establishments.isEmpty ? null : establishments.first,
@@ -493,7 +495,8 @@ class _ZonesMapPanelState extends ConsumerState<_ZonesMapPanel> {
                   children: [
                     ref.watch(deliveryTileLayerProvider),
                     PolygonLayer(
-                      polygons: zonePolygons(widget.visible, highlightId: selectedId),
+                      polygons:
+                          zonePolygons(widget.visible, highlightId: selectedId),
                     ),
                     MarkerLayer(
                       markers: [
@@ -564,10 +567,13 @@ class _ZoneCard extends ConsumerWidget {
       if (confirmed != true) return;
     }
     try {
-      await ref.read(deliveryRepositoryProvider).setZoneActive(zone.id, !zone.isActive);
+      await ref
+          .read(deliveryRepositoryProvider)
+          .setZoneActive(zone.id, !zone.isActive);
       ref.invalidate(deliveryZonesProvider);
       if (context.mounted) {
-        _showSnack(context, zone.isActive ? 'Zone desactivee' : 'Zone reactivee');
+        _showSnack(
+            context, zone.isActive ? 'Zone desactivee' : 'Zone reactivee');
       }
     } catch (error) {
       if (context.mounted) _showSnack(context, _errorMessage(error));
@@ -609,7 +615,9 @@ class _ZoneCard extends ConsumerWidget {
                     ),
                     StatusBadge(
                       label: zone.isActive ? 'Active' : 'Inactive',
-                      tone: zone.isActive ? StatusTone.success : StatusTone.neutral,
+                      tone: zone.isActive
+                          ? StatusTone.success
+                          : StatusTone.neutral,
                       icon: zone.isActive
                           ? Icons.play_circle_outline
                           : Icons.pause_circle_outline,
@@ -623,8 +631,11 @@ class _ZoneCard extends ConsumerWidget {
                   runSpacing: AppSpacing.xs,
                   children: [
                     _ZoneMetric(label: 'Frais', value: formatMoney(zone.fee)),
-                    _ZoneMetric(label: 'Minimum', value: formatMoney(zone.minOrderAmount)),
-                    _ZoneMetric(label: 'ETA', value: '${zone.estimatedMinutes} min'),
+                    _ZoneMetric(
+                        label: 'Minimum',
+                        value: formatMoney(zone.minOrderAmount)),
+                    _ZoneMetric(
+                        label: 'ETA', value: '${zone.estimatedMinutes} min'),
                     _ZoneMetric(
                       label: 'Forme',
                       value: '${_shapeLabel(zone.shapeKind)}'
@@ -663,7 +674,9 @@ class _ZoneCard extends ConsumerWidget {
                   tooltip: zone.isActive ? 'Desactiver' : 'Reactiver',
                   onPressed: () => _toggleActive(context, ref),
                   icon: Icon(
-                    zone.isActive ? Icons.pause_circle_outline : Icons.play_circle_outline,
+                    zone.isActive
+                        ? Icons.pause_circle_outline
+                        : Icons.play_circle_outline,
                   ),
                 ),
               ],
@@ -710,7 +723,8 @@ class _CoverageTestDialog extends ConsumerStatefulWidget {
   const _CoverageTestDialog();
 
   @override
-  ConsumerState<_CoverageTestDialog> createState() => _CoverageTestDialogState();
+  ConsumerState<_CoverageTestDialog> createState() =>
+      _CoverageTestDialogState();
 }
 
 class _CoverageTestDialogState extends ConsumerState<_CoverageTestDialog> {
@@ -754,7 +768,8 @@ class _CoverageTestDialogState extends ConsumerState<_CoverageTestDialog> {
   }
 
   Future<void> _check(AddressSuggestion suggestion) async {
-    final subtotal = double.tryParse(_subtotal.text.trim().replaceAll(',', '.'));
+    final subtotal =
+        double.tryParse(_subtotal.text.trim().replaceAll(',', '.'));
     setState(() {
       _busy = true;
       _error = null;
@@ -815,7 +830,8 @@ class _CoverageTestDialogState extends ConsumerState<_CoverageTestDialog> {
                 controller: _subtotal,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
-                  labelText: 'Panier (optionnel, pour calculer les frais reels)',
+                  labelText:
+                      'Panier (optionnel, pour calculer les frais reels)',
                 ),
               ),
               if (_busy)
@@ -837,7 +853,8 @@ class _CoverageTestDialogState extends ConsumerState<_CoverageTestDialog> {
                   child: Text(
                     _error!,
                     key: const ValueKey('coverage-error'),
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error),
                   ),
                 ),
               if (outcome != null)

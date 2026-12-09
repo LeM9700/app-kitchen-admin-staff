@@ -147,8 +147,10 @@ void main() {
 
     test('les statuts d\'empreinte ont un libelle dedie', () {
       expect(OrderStatusUi.from('guaranteed').label, 'Empreinte (a regler)');
-      expect(OrderStatusUi.from('guarantee_released').label, contains('liberee'));
-      expect(OrderStatusUi.from('guarantee_captured').label, contains('debitee'));
+      expect(
+          OrderStatusUi.from('guarantee_released').label, contains('liberee'));
+      expect(
+          OrderStatusUi.from('guarantee_captured').label, contains('debitee'));
     });
   });
 
@@ -178,8 +180,10 @@ void main() {
     test('especes : le montant recu doit couvrir le total', () {
       expect(check(GuaranteeSettlement.cash), isNull);
       expect(check(GuaranteeSettlement.cash, amount: '30'), isNull);
-      expect(check(GuaranteeSettlement.cash, amount: '10'), contains('inferieur'));
-      expect(check(GuaranteeSettlement.cash, amount: 'x'), contains('invalide'));
+      expect(
+          check(GuaranteeSettlement.cash, amount: '10'), contains('inferieur'));
+      expect(
+          check(GuaranteeSettlement.cash, amount: 'x'), contains('invalide'));
     });
 
     test('frais : montant, plafond et motif obligatoires', () {
@@ -209,7 +213,8 @@ void main() {
 
     setUp(() {
       repo = _MockPaymentsRepository();
-      when(() => repo.guaranteeCashCollected(any(), amountReceived: any(named: 'amountReceived')))
+      when(() => repo.guaranteeCashCollected(any(),
+              amountReceived: any(named: 'amountReceived')))
           .thenAnswer((_) async {});
       when(() => repo.releaseGuarantee(any(), reason: any(named: 'reason')))
           .thenAnswer((_) async {});
@@ -241,8 +246,8 @@ void main() {
           child: MaterialApp(
             home: Builder(
               builder: (context) => TextButton(
-                onPressed: () async => result.value =
-                    await showGuaranteeSettlementDialog(
+                onPressed: () async =>
+                    result.value = await showGuaranteeSettlementDialog(
                   context,
                   orderId: 12,
                   total: 25,
@@ -278,7 +283,8 @@ void main() {
       await tester.tap(confirm());
       await tester.pumpAndSettle();
 
-      verify(() => repo.guaranteeCashCollected(12, amountReceived: 30)).called(1);
+      verify(() => repo.guaranteeCashCollected(12, amountReceived: 30))
+          .called(1);
       verifyNever(
         () => repo.captureGuarantee(
           any(),

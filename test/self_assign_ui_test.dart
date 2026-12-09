@@ -157,7 +157,8 @@ void main() {
       verifyNever(() => repo.claim(any()));
     });
 
-    testWidgets('une commande prise par un autre affiche l\'erreur du serveur', (
+    testWidgets('une commande prise par un autre affiche l\'erreur du serveur',
+        (
       tester,
     ) async {
       when(() => repo.claim(any())).thenThrow(
@@ -175,7 +176,8 @@ void main() {
       expect(find.text('La commande #11 est deja prise.'), findsOneWidget);
     });
 
-    testWidgets('rendre : confirmation puis appel, jamais une commande en route', (
+    testWidgets(
+        'rendre : confirmation puis appel, jamais une commande en route', (
       tester,
     ) async {
       deliveries = [_delivery(1), _delivery(2, phase: 'en_route')];
@@ -294,7 +296,8 @@ void main() {
     ) async {
       current = _settings(wait: 1, overridden: true, version: 2);
       await pump(tester);
-      expect(find.textContaining('propres a cet etablissement'), findsOneWidget);
+      expect(
+          find.textContaining('propres a cet etablissement'), findsOneWidget);
 
       await choose(tester, 'est-failure-wait', 'Reglage general');
 
@@ -319,7 +322,8 @@ void main() {
       ).thenThrow(
         const ApiError(
           code: 'DISPATCH_SETTINGS_CONFLICT',
-          message: 'Les reglages ont ete modifies entre-temps, rechargez la page.',
+          message:
+              'Les reglages ont ete modifies entre-temps, rechargez la page.',
           statusCode: 409,
         ),
       );
@@ -330,7 +334,8 @@ void main() {
       expect(find.textContaining('modifies entre-temps'), findsOneWidget);
     });
 
-    testWidgets('hors administrateur, tout est en lecture seule', (tester) async {
+    testWidgets('hors administrateur, tout est en lecture seule',
+        (tester) async {
       await pump(tester, isAdmin: false);
 
       for (final key in [

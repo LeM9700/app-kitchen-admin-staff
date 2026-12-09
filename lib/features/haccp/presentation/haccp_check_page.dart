@@ -1362,8 +1362,7 @@ class _DlcGateBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone =
-        status.isDlcGateBlocked ? HaccpTone.danger : HaccpTone.warning;
+    final tone = status.isDlcGateBlocked ? HaccpTone.danger : HaccpTone.warning;
     final style = haccpToneStyle(tone);
     final title = status.isDlcGateBlocked
         ? 'Ouverture/fermeture bloquée par les DLC'

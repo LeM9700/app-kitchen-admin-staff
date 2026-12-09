@@ -222,7 +222,8 @@ void main() {
     expect(rewards.single.pointsRequired, 250);
   });
 
-  test('delivery create and update send a server-built shape and the active flag',
+  test(
+      'delivery create and update send a server-built shape and the active flag',
       () async {
     final seen = <RequestOptions>[];
     final repository = DeliveryRepository(
